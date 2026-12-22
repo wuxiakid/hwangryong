@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>황룡미신전(黃龍美神殿) — 오미감정 · 천미수련</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-lacquer: #0b0806;
+      --panel-lacquer: #16100b;
+      --gold: #d4a037;
+      --gold-light: #f7d774;
+      --crimson: #8c1d18;
+      --crimson-bright: #b82a22;
+      --ivory: #faf2df;
+      --muted: #cbb896;
+      --border-gold: rgba(212, 160, 55, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-lacquer);
+      color: var(--ivory);
+      min-height: 100vh;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 160, 55, 0.14), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 90% 85%, rgba(140, 29, 24, 0.13), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    .serif { font-family: "Noto Serif KR", Georgia, serif; }
+
+    .text-gold-foil {
+      background: linear-gradient(180deg, #fff5ce 0%, #f1c75b 46%, #c88f24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .panel {
+      position: relative;
+      background: linear-gradient(160deg, rgba(28, 20, 14, 0.94) 0%, rgba(16, 11, 8, 0.97) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(244, 207, 106, 0.14), 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .panel-gold {
+      position: relative;
+      background: linear-gradient(160deg, rgba(32, 22, 14, 0.96) 0%, rgba(15, 10, 7, 0.98) 100%);
+      border: 1px solid rgba(229, 180, 67, 0.56);
+      border-radius: 12px;
+      box-shadow:
+        inset 0 0 0 4px rgba(11, 8, 6, 0.88),
+        inset 0 0 0 5px rgba(212, 160, 55, 0.24),
+        0 20px 54px rgba(0, 0, 0, 0.78);
+    }
+
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif KR", serif;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      color: #fff6e0;
+      background: linear-gradient(145deg, #a6231c 0%, #741511 100%);
+      border: 1.5px solid #e7b94c;
+      box-shadow: inset 0 0 0 1.5px rgba(116, 21, 17, 0.85), 0 4px 14px rgba(140, 29, 24, 0.45);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-family: "Noto Serif KR", serif;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.07); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f0c95e 0%, #c98f22 100%);
+      color: #160e05;
+      border-color: #ffe399;
+      box-shadow: 0 8px 24px rgba(212, 160, 55, 0.25);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(180deg, #b52a22 0%, #7a1712 100%);
+      color: #fff6e2;
+      border-color: #e5b443;
+      box-shadow: 0 8px 24px rgba(140, 29, 24, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(18, 13, 9, 0.85);
+      color: #f7ebd0;
+      border-color: rgba(212, 160, 55, 0.42);
+    }
+
+    /* ================= HEADER & NAV ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(212, 160, 55, 0.25);
+      background: rgba(11, 8, 6, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .nav-desktop { display: flex; align-items: center; gap: 6px; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #d4c3a3;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-family: "Noto Serif KR", serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { color: #fff6df; background: rgba(255, 255, 255, 0.04); }
+    .nav-btn.active {
+      background: rgba(212, 160, 55, 0.16);
+      border-color: rgba(212, 160, 55, 0.52);
+      color: #f7d774;
+    }
+
+    .badge-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #8c1d18;
+      border: 1px solid rgba(229, 180, 67, 0.45);
+      color: #fff4dc;
+    }
+
+    .bgm-wrap { position: relative; display: flex; align-items: center; gap: 6px; }
+    .bgm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: "Noto Serif KR", serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #1a120c;
+      color: #c9b896;
+      border: 1px solid rgba(212, 160, 55, 0.34);
+    }
+    .bgm-pill.playing {
+      background: rgba(212, 160, 55, 0.16);
+      border-color: rgba(229, 180, 67, 0.65);
+      color: #f7d774;
+    }
+    .bgm-vol-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #1a120c;
+      border: 1px solid rgba(212, 160, 55, 0.34);
+      color: #dfc896;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .bgm-popover {
+      position: absolute;
+      right: 0;
+      top: 42px;
+      width: 230px;
+      padding: 14px;
+      z-index: 50;
+      display: none;
+    }
+    .bgm-popover.open { display: block; }
+
+    /* ================= LAYOUT ================= */
+    main { max-width: 1120px; margin: 0 auto; padding: 34px 18px 92px; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(212, 160, 55, 0.2);
+    }
+
+    .hero-title { font-size: clamp(36px, 5vw, 58px); font-weight: 900; line-height: 1.15; margin: 14px 0 10px; }
+    .hero-lead { font-size: 20px; color: #f0dfb8; margin-bottom: 12px; }
+    .hero-sub { font-size: 15px; color: var(--muted); max-width: 540px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+
+    .portrait-frame {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+    .portrait-box {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 13 / 19;
+      border: 2px solid rgba(229, 180, 67, 0.6);
+      background: #120c08;
+    }
+    .portrait-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+    .section-head { text-align: center; margin: 48px 0 28px; }
+    .section-kicker { font-size: 11px; letter-spacing: 0.26em; color: var(--gold); }
+    .section-title { font-size: 28px; font-weight: 700; color: #fff6df; margin-top: 6px; }
+    .divider {
+      height: 1px;
+      max-width: 260px;
+      margin: 14px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .portal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .portal-card {
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .portal-card:hover { border-color: rgba(229, 180, 67, 0.72); transform: translateY(-2px); }
+    .portal-img { position: relative; height: 230px; overflow: hidden; background: #120c08; }
+    .portal-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+    .portal-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+    .char-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+    .char-tab {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-family: "Noto Serif KR", serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(22, 16, 11, 0.9);
+      color: #d4c3a3;
+      border: 1px solid rgba(212, 160, 55, 0.24);
+    }
+
+    .two-col { display: grid; grid-template-columns: 0.85fr 1.25fr; gap: 28px; align-items: center; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 160, 55, 0.14);
+      border: 1px solid rgba(212, 160, 55, 0.4);
+      color: #fce8b2;
+    }
+
+    /* ================= TASTE TEST ================= */
+    .quiz-box { max-width: 760px; margin: 0 auto; padding: 30px; }
+    .progress-track { height: 8px; border-radius: 999px; background: #241a12; overflow: hidden; border: 1px solid rgba(212, 160, 55, 0.25); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #8c1d18, #d4a037, #f7d774); transition: width 0.25s; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 9px;
+      background: rgba(18, 13, 9, 0.92);
+      border: 1px solid rgba(212, 160, 55, 0.25);
+      color: #f5ead2;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      transition: all 0.2s;
+    }
+    .option-btn:hover { border-color: rgba(229, 180, 67, 0.72); background: #1e150e; }
+    .option-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif KR", serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d4a037;
+      background: #1f160f;
+      border: 1px solid rgba(212, 160, 55, 0.42);
+      flex-shrink: 0;
+    }
+
+    .affinity-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .affinity-bar { height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
+
+    /* ================= COOKING GAME ================= */
+    .input-row { display: flex; gap: 10px; margin: 14px 0; }
+    .text-input {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 7px;
+      background: #0e0a07;
+      border: 1px solid rgba(212, 160, 55, 0.42);
+      color: #fff7e2;
+      font-size: 15px;
+    }
+    .chip-tray {
+      min-height: 52px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(13, 9, 6, 0.85);
+      border: 1px solid rgba(212, 160, 55, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2d1e12, #23160d);
+      border: 1px solid rgba(229, 180, 67, 0.62);
+      color: #fff4d6;
+      font-size: 13px;
+    }
+    .chip button { background: none; border: none; color: #e5b443; cursor: pointer; font-weight: 700; }
+
+    .pantry-btn {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: #18110c;
+      border: 1px solid rgba(212, 160, 55, 0.28);
+      color: #dfc896;
+      cursor: pointer;
+    }
+    .pantry-btn:hover:not(:disabled) { border-color: #f4cf6a; color: #fff8e2; }
+    .pantry-btn:disabled { opacity: 0.45; cursor: default; }
+
+    .methods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 22px; }
+    .method-card {
+      text-align: left;
+      padding: 15px;
+      border-radius: 9px;
+      background: rgba(18, 13, 9, 0.92);
+      border: 1px solid rgba(212, 160, 55, 0.24);
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .method-card.selected {
+      background: #261a10;
+      border-color: #f4cf6a;
+      box-shadow: 0 0 22px rgba(212, 160, 55, 0.22);
+    }
+
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.07); opacity: 1; } }
+    .cooking-emblem {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(229, 180, 67, 0.72);
+      background: linear-gradient(180deg, #2a1b10, #120b06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 38px rgba(212, 160, 55, 0.3);
+      animation: pulseGlow 1.6s ease-in-out infinite;
+    }
+
+    .eval-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 22px; }
+    .eval-card { overflow: hidden; display: flex; flex-direction: column; }
+    .eval-img { height: 260px; position: relative; overflow: hidden; background: #120c08; }
+    .eval-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+    .eval-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1; }
+
+    /* ================= CODEX ================= */
+    .codex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+    .codex-card { overflow: hidden; display: flex; flex-direction: column; }
+
+    /* ================= MOBILE NAV ================= */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(14, 10, 7, 0.96);
+      border-top: 1px solid rgba(212, 160, 55, 0.3);
+      height: 62px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-mobile button {
+      background: none;
+      border: none;
+      color: #9c8b6e;
+      font-family: "Noto Serif KR", serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-mobile button.active { color: #f4cf6a; border-top: 2px solid #e5b443; }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #24180d;
+      border: 1px solid #e5b443;
+      color: #fff6df;
+      font-size: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    footer {
+      border-top: 1px solid rgba(212, 160, 55, 0.2);
+      padding: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: #8f7e62;
+    }
+
+    @media (max-width: 860px) {
+      .nav-desktop { display: none; }
+      .nav-mobile { display: grid; }
+      .hero-grid, .portal-grid, .two-col, .eval-grid, .codex-grid { grid-template-columns: 1fr; }
+      .methods-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { display: none; }
+    }
+    @media (max-width: 520px) {
+      .methods-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="header-inner">
+      <button class="brand" onclick="navigate('home')">
+        <span class="seal brand-mark">黃龍</span>
+        <div>
+          <div class="serif text-gold-foil" style="font-weight:900;font-size:19px;line-height:1.15;">황룡미신전</div>
+          <div class="serif" style="font-size:10px;color:#c8b287;letter-spacing:0.22em;">黃龍美神殿</div>
+        </div>
+      </button>
+
+      <nav class="nav-desktop" aria-label="주 메뉴">
+        <button class="nav-btn active" data-nav="home" onclick="navigate('home')">전당</button>
+        <button class="nav-btn" data-nav="taste" onclick="navigate('taste')">오미감정</button>
+        <button class="nav-btn" data-nav="cooking" onclick="navigate('cooking')">천미수련</button>
+        <button class="nav-btn" data-nav="codex" onclick="navigate('codex')">
+          천미도감 <span id="nav-codex-count" class="badge-count" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <div class="bgm-wrap">
+        <button id="bgm-toggle-btn" class="bgm-pill" onclick="bgmManager.toggle()">♪ BGM 재생</button>
+        <button class="bgm-vol-btn" onclick="toggleBgmPopover()" title="BGM 음량 조절">🔊</button>
+        <div id="bgm-popover" class="panel-gold bgm-popover">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span id="bgm-track-title" class="serif" style="font-size:12px;font-weight:700;color:#f7d774;">황룡전당 BGM</span>
+            <span id="bgm-vol-label" class="serif" style="font-size:11px;color:#cbb896;">36%</span>
+          </div>
+          <input id="bgm-vol-slider" type="range" min="0" max="100" value="36" style="width:100%;accent-color:#e5b443;" oninput="bgmManager.setVolume(this.value / 100)" />
+          <p style="font-size:11px;color:#9c8b6e;margin-top:8px;">전당 · 오미감정 · 천미수련 이동 시 전용 BGM으로 자동 전환됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PAGE 1: HOME (전당) ================= -->
+    <section id="page-home" class="page active">
+      <div class="hero-grid">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="seal">黃龍美神殿</span>
+            <span class="serif" style="font-size:13px;color:#dfc58a;letter-spacing:0.12em;">천하제일미(天下第一味) 무협 요리 대전</span>
+          </div>
+          <h1 class="serif text-gold-foil hero-title">황룡미신전</h1>
+          <p class="serif hero-lead">그대의 입맛을 찾고 그대만의 맛을 피워내거라!</p>
+          <p class="hero-sub">다섯 미식가와 함께하는 음식 취향 감정부터 천하제일미를 향한 요리 수련까지.</p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="navigate('taste')">오미감정(五味鑑定) 시작 →</button>
+            <button class="btn btn-crimson" onclick="navigate('cooking')">천미수련(千味修鍊) 도전 →</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;">
+            <button class="btn btn-ghost" style="padding:8px 14px;font-size:13px;" onclick="navigate('codex')">
+              나의 천미도감 <strong id="home-codex-count" style="color:#f7d774;margin-left:4px;">0품 등재</strong>
+            </button>
+            <button id="home-last-taste" class="btn btn-ghost" style="padding:8px 14px;font-size:13px;display:none;" onclick="navigate('taste')"></button>
+          </div>
+        </div>
+
+        <div class="panel-gold portrait-frame">
+          <div class="portrait-box">
+            <img src="./assets/hero-festival.webp" alt="황룡미신전 개최를 선언하는 황녀 주유하" />
+            <div style="position:absolute;inset:auto 0 0 0;padding:24px 14px 14px;background:linear-gradient(180deg,transparent,rgba(11,8,6,0.92));text-align:center;">
+              <div class="serif" style="font-size:11px;color:#e5b443;letter-spacing:0.2em;">황궁 개최자 · 심사위원</div>
+              <div class="serif" style="font-size:15px;font-weight:700;color:#fff7e2;margin-top:3px;">“어서 오거라, 천하의 미식가들이여!”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-game Portals -->
+      <div class="section-head">
+        <div class="serif section-kicker">TWO TRIALS OF THE IMPERIAL BANQUET</div>
+        <h2 class="serif section-title">황룡미신전 수련 전당</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="portal-grid">
+        <article class="panel portal-card" onclick="navigate('taste')">
+          <div class="portal-img">
+            <img src="./assets/yuha-guide.webp" alt="오미감정 안내 주유하 일러스트" />
+            <span class="seal" style="position:absolute;top:14px;left:14px;">五味鑑定</span>
+          </div>
+          <div class="portal-body">
+            <h3 class="serif" style="font-size:22px;color:#f7d774;">오미감정 ― 음식 취향 테스트</h3>
+            <p class="serif" style="font-size:14px;color:#dfc896;">『천하의 수많은 맛 가운데, 그대의 마음을 사로잡는 맛은 무엇인가?』</p>
+            <p style="font-size:14px;color:#bfa984;">열 가지 미식 문항에 답하고 주유하, 당벽화, 백서진, 혜안, 오팔도 가운데 그대와 가장 입맛이 닮은 인물을 감정받아 보세요.</p>
+            <div class="serif" style="margin-top:auto;padding-top:8px;color:#e5b443;font-weight:700;font-size:14px;">10문항 테스트 시작하기 →</div>
+          </div>
+        </article>
+
+        <article class="panel portal-card" onclick="navigate('cooking')">
+          <div class="portal-img">
+            <img src="./assets/hero-path.webp" alt="천미수련 무협 요리 미니게임" />
+            <span class="seal" style="position:absolute;top:14px;left:14px;">千味修鍊</span>
+          </div>
+          <div class="portal-body">
+            <h3 class="serif" style="font-size:22px;color:#f7d774;">천미수련 ― 요리 미니게임</h3>
+            <p class="serif" style="font-size:14px;color:#dfc896;">『식칼을 들어라. 천하제일미는 그대의 손끝에서 탄생하리니.』</p>
+            <p style="font-size:14px;color:#bfa984;">황녀 주유하에게 본인이 직접 만든 요리에 대한 시식평과 조언을 받아보세요! 도감 등재는 덤이랍니다.</p>
+            <div class="serif" style="margin-top:auto;padding-top:8px;color:#e5b443;font-weight:700;font-size:14px;">어선방 화덕으로 입장하기 →</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 5 Characters Showcase -->
+      <div class="section-head">
+        <div class="serif section-kicker">FIVE GOURMETS OF THE CENTRAL PLAINS</div>
+        <h2 class="serif section-title">황룡미신전의 다섯 인물</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div id="char-tabs" class="char-tabs"></div>
+      <div id="char-showcase" class="panel" style="padding:28px;"></div>
+    </section>
+
+    <!-- ================= PAGE 2: TASTE TEST (오미감정) ================= -->
+    <section id="page-taste" class="page">
+      <div style="text-align:center;margin-bottom:30px;">
+        <span class="seal">五味鑑定</span>
+        <h1 class="serif text-gold-foil" style="font-size:34px;font-weight:900;margin-top:10px;">오미감정 ― 음식 취향 테스트</h1>
+        <p class="serif" style="color:#dfc896;margin-top:6px;">『천하의 수많은 맛 가운데, 그대의 마음을 사로잡는 맛은 무엇인가?』</p>
+      </div>
+      <div id="taste-container"></div>
+    </section>
+
+    <!-- ================= PAGE 3: COOKING GAME (천미수련) ================= -->
+    <section id="page-cooking" class="page">
+      <div style="text-align:center;margin-bottom:28px;">
+        <div style="display:inline-flex;align-items:center;gap:10px;">
+          <span class="seal">千味修鍊</span>
+          <button id="sfx-toggle-btn" class="bgm-pill" onclick="toggleSfxMute()">조리 효과음 켜짐</button>
+        </div>
+        <h1 class="serif text-gold-foil" style="font-size:34px;font-weight:900;margin-top:10px;">천미수련 ― 요리 미니게임</h1>
+        <p class="serif" style="color:#dfc896;margin-top:6px;">『식칼을 들어라. 천하제일미는 그대의 손끝에서 탄생하리니.』</p>
+      </div>
+      <div id="cooking-container"></div>
+    </section>
+
+    <!-- ================= PAGE 4: CODEX (천미도감) ================= -->
+    <section id="page-codex" class="page">
+      <div style="text-align:center;margin-bottom:28px;">
+        <span class="seal">千味圖鑑</span>
+        <h1 class="serif text-gold-foil" style="font-size:34px;font-weight:900;margin-top:10px;">나의 천미도감</h1>
+        <p class="serif" style="color:#dfc896;margin-top:6px;">수련으로 빚어낸 요리와 황녀 주유하의 시식평이 기록되는 화첩입니다.</p>
+      </div>
+      <div id="codex-container"></div>
+    </section>
+  </main>
+
+  <nav class="nav-mobile" aria-label="모바일 하단 메뉴">
+    <button class="active" data-nav="home" onclick="navigate('home')">전당</button>
+    <button data-nav="taste" onclick="navigate('taste')">오미감정</button>
+    <button data-nav="cooking" onclick="navigate('cooking')">천미수련</button>
+    <button data-nav="codex" onclick="navigate('codex')">천미도감</button>
+  </nav>
+
+  <footer class="serif">황룡미신전(黃龍美神殿) · 천하제일미를 향한 어선방 수련 전당</footer>
+
+  <script>
+    /* =====================================================================
+       1. WORLD DATA: ASSETS, BGM, 5 CHARACTERS, 10 QUESTIONS, 6 METHODS
+       ===================================================================== */
+    const ASSETS = {
+      heroFestival: "./assets/hero-festival.webp",
+      heroArena: "./assets/hero-arena.webp",
+      heroPath: "./assets/hero-path.webp",
+      yuhaGuide: "./assets/yuha-guide.webp",
+      resultYuha: "./assets/result-yuha.webp",
+      resultByeokhwa: "./assets/result-byeokhwa.webp",
+      resultSeojin: "./assets/result-seojin.webp",
+      resultHyean: "./assets/result-hyean.webp",
+      resultOpaldo: "./assets/result-opaldo.webp",
+      yuhaTasting: "./assets/yuha-tasting.webp",
+      yuhaAdvice: "./assets/yuha-advice.webp",
+    };
+
+    const BGM_TRACKS = {
+      main: { title: "황룡전당 — 어선방 연회곡", shortLabel: "전당 BGM", url: "./assets/bgm-main.mp3" },
+      taste: { title: "오미다실 — 미식 감정곡", shortLabel: "오미감정 BGM", url: "./assets/bgm-taste.mp3" },
+      cooking: { title: "화덕수련 — 어선방 비무곡", shortLabel: "천미수련 BGM", url: "./assets/bgm-cooking.mp3" },
+    };
+
+    const YUHA_GUIDE_DIALOGUE =
+      "사람마다 좋아하는 맛이 다르니 참으로 신기하지 않느냐? 어디, 그대는 누구와 입맛이 닮았는지 알아보겠노라!";
+
+    const CHARACTER_ORDER = ["yuha", "byeokhwa", "seojin", "hyean", "opaldo"];
+
+    const CHARACTERS = {
+      yuha: {
+        id: "yuha", name: "주유하", hanja: "朱琉夏", affiliation: "황궁",
+        role: "황녀 · 황룡미신전 개최자 및 심사위원",
+        gourmetTitle: "조화를 중요시 여기는 미식가",
+        gourmetSummary: "음식에 담긴 정성과 예상 밖의 감동을 사랑하는 미식가.",
+        resultQuote: "그대도 본룡과 입맛이 같구나! 앞으로 맛있는 것이 있거든 함께 먹도록 하자꾸나!",
+        imageUrl: ASSETS.resultYuha,
+        preferredTastes: ["조화로운 맛", "은은한 단맛", "깊은 감칠맛", "포근한 맛"],
+        preferredFoods: ["만두", "죽", "탕", "달콤한 다과", "정성이 담긴 가정식"],
+        philosophy: "재료의 희소성보다 재료 사이의 조화와 요리사의 의도를 중시하며, 예상 밖의 감동을 주는 음식을 사랑합니다.",
+        theme: { primary: "#E5B443", secondary: "#A6231C", surfaceFrom: "#24180B", surfaceTo: "#120B06", sealText: "黃龍", motifLabel: "황궁 쌍룡문(雙龍紋)" },
+      },
+      byeokhwa: {
+        id: "byeokhwa", name: "당벽화", hanja: "唐碧花", affiliation: "사천당가",
+        role: "소가주",
+        gourmetTitle: "자극을 추구하는 미식가",
+        gourmetSummary: "강렬한 자극 속에서도 섬세한 맛의 균형을 추구하는 미식가.",
+        resultQuote: "어머, 저와 입맛이 같다니. 후후, 그대와는 제법 말이 통하겠군요.",
+        imageUrl: ASSETS.resultByeokhwa,
+        preferredTastes: ["매운맛", "얼얼한 마비감", "복합 향신료 풍미", "산미"],
+        preferredFoods: ["마라 요리", "매콤한 육류 볶음", "향신료 탕", "절임 음식"],
+        philosophy: "자극적인 맛일수록 정확한 계산과 균형이 필요하며, 입안에서 단계적으로 변하는 맛을 높이 평가합니다.",
+        theme: { primary: "#B57BFF", secondary: "#C92A3E", surfaceFrom: "#1E1129", surfaceTo: "#0E0814", sealText: "唐門", motifLabel: "당가 자등문(紫藤紋)" },
+      },
+      seojin: {
+        id: "seojin", name: "백서진", hanja: "白瑞眞", affiliation: "화산파",
+        role: "대제자",
+        gourmetTitle: "풍류를 즐기는 미식가",
+        gourmetSummary: "음식의 향과 아름다움, 오래 남는 여운을 즐기는 미식가.",
+        resultQuote: "나와 같은 맛을 즐기는 벗이라… 후후, 그대와는 좋은 차를 함께 나누고 싶군.",
+        imageUrl: ASSETS.resultSeojin,
+        preferredTastes: ["은은한 단맛", "산뜻한 산미", "깔끔한 감칠맛", "향긋한 풍미"],
+        preferredFoods: ["꽃차", "과실주", "생선찜", "맑은 탕", "정갈한 다과"],
+        philosophy: "음식은 맛과 향, 색, 형태가 어우러진 하나의 예술 작품이며 첫맛의 강렬함보다 마지막 여운을 중시합니다.",
+        theme: { primary: "#F09FB0", secondary: "#C84B68", surfaceFrom: "#24141B", surfaceTo: "#11090D", sealText: "梅花", motifLabel: "화산 매화문(梅花紋)" },
+      },
+      hyean: {
+        id: "hyean", name: "혜안", hanja: "慧眼", affiliation: "소림사",
+        role: "승려",
+        gourmetTitle: "본연의 맛을 중시하는 미식가",
+        gourmetSummary: "재료 본연의 소박하고 깊은 맛에 감사할 줄 아는 미식가.",
+        resultQuote: "아미타불. 소승과 입맛이 닮으셨다니, 이 또한 참으로 기쁜 인연이로군요.",
+        imageUrl: ASSETS.resultHyean,
+        preferredTastes: ["자연스러운 단맛", "구수함", "담백함", "채소·버섯 감칠맛"],
+        preferredFoods: ["사찰음식", "나물", "두부 요리", "버섯탕", "채소죽"],
+        philosophy: "재료에 이미 존재하는 맛을 온전히 세상 밖으로 꺼내주는 것이 요리사의 진정한 역할이라 믿습니다.",
+        taboo: "육류, 어패류 및 육류·어패류 육수 금기",
+        theme: { primary: "#7BC490", secondary: "#B88A44", surfaceFrom: "#131F16", surfaceTo: "#0A100B", sealText: "禪味", motifLabel: "소림 죽림연화문(蓮花紋)" },
+      },
+      opaldo: {
+        id: "opaldo", name: "오팔도", hanja: "吳八道", affiliation: "개방",
+        role: "팔결제자",
+        gourmetTitle: "친숙한 맛에서 행복을 찾는 미식가",
+        gourmetSummary: "맛있고 든든한 한 끼에서 행복을 찾는 미식가.",
+        resultQuote: "으하하! 아주 제대로 된 입맛이구만! 자, 오늘부터 나랑 밥친구 하는 게야!",
+        imageUrl: ASSETS.resultOpaldo,
+        preferredTastes: ["구수함", "불향", "진한 감칠맛", "짭조름하고 기름진 맛"],
+        preferredFoods: ["통구이", "국밥", "고기만두", "야전식", "향토요리"],
+        philosophy: "요리는 사람의 허기를 채우기 위해 존재하며, 평범한 재료로 푸짐하고 맛있게 빚어낸 한 상을 최고로 칩니다.",
+        theme: { primary: "#EE8A38", secondary: "#A64B1C", surfaceFrom: "#24150B", surfaceTo: "#120A05", sealText: "八結", motifLabel: "개방 타구매듭문(八結紋)" },
+      },
+    };
+
+    const TASTE_QUESTIONS = [
+      { id: 1, question: "가장 좋아하는 맛은 무엇인가?", options: [
+        { id: "q1_a", label: "혀끝을 짜릿하게 휘감는 화끈한 매운맛과 얼얼한 향신료의 풍미", weights: { byeokhwa: 3, opaldo: 1 } },
+        { id: "q1_b", label: "어느 한쪽으로 치우치지 않고 포근하게 어우러지는 은은한 단맛과 깊은 감칠맛", weights: { yuha: 3, hyean: 1 } },
+        { id: "q1_c", label: "입안에 화덕 불향이 진하게 퍼지는 구수하고 짭조름한 맛", weights: { opaldo: 3, yuha: 1 } },
+        { id: "q1_d", label: "인공적인 양념 없이 채소와 버섯에서 우러나는 담백하고 맑은 자연의 단맛", weights: { hyean: 3, seojin: 1 } },
+        { id: "q1_e", label: "산뜻한 산미와 향긋한 꽃내음이 삼킨 뒤까지 깔끔하게 남는 맛", weights: { seojin: 3, yuha: 1 } },
+      ]},
+      { id: 2, question: "객잔에 방문한다면 가장 먼저 주문할 음식은?", options: [
+        { id: "q2_a", label: "김이 모락모락 오르는 속 꽉 찬 손만두와 정성껏 끓인 따뜻한 탕", weights: { yuha: 3, opaldo: 1 } },
+        { id: "q2_b", label: "화자오와 고추기름을 아끼지 않고 볶아낸 사천식 마라 육류 볶음", weights: { byeokhwa: 3 } },
+        { id: "q2_c", label: "윤기 흐르는 통고기 구이와 뚝배기 가득 넘칠 듯한 진한 국밥 한 그릇", weights: { opaldo: 3 } },
+        { id: "q2_d", label: "정갈하게 쪄낸 민물 생선찜과 은은한 향이 감도는 맑은 탕", weights: { seojin: 3, yuha: 1 } },
+        { id: "q2_e", label: "제철 산나물과 두부, 표고버섯을 정성스레 끓여낸 담백한 버섯탕과 잡곡밥", weights: { hyean: 3 } },
+      ]},
+      { id: 3, question: "음식에서 가장 중요하게 생각하는 것은?", options: [
+        { id: "q3_a", label: "한 숟가락을 떴을 때 느껴지는 맛·향·색·형태의 예술적 균형과 여운", weights: { seojin: 3, yuha: 1 } },
+        { id: "q3_b", label: "누가 먹어도 배부르고 기분 좋아지는 푸짐한 양과 확실한 든든함", weights: { opaldo: 3 } },
+        { id: "q3_c", label: "평범한 재료라도 정성껏 조화시켜 예상 밖의 감동을 전하는 요리사의 마음", weights: { yuha: 3, hyean: 1 } },
+        { id: "q3_d", label: "재료 본연이 품고 있는 소박하고 순수한 맛을 해치지 않는 진실함", weights: { hyean: 3, seojin: 1 } },
+        { id: "q3_e", label: "첫맛에서 끝맛까지 단계적으로 치밀하게 설계된 향신료와 자극의 완성도", weights: { byeokhwa: 3 } },
+      ]},
+      { id: 4, question: "처음 보는 음식을 대하는 태도는?", options: [
+        { id: "q4_a", label: "눈을 반짝이며 어떤 재료들이 어떻게 어우러졌을지 설레는 마음으로 먼저 맛본다", weights: { yuha: 3, opaldo: 1 } },
+        { id: "q4_b", label: "먼저 향을 음미하고 색감과 담음새를 천천히 감상한 뒤 조심스레 한 점 맛본다", weights: { seojin: 3, hyean: 1 } },
+        { id: "q4_c", label: "고민할 것 없이 큼직하게 한 입 베어 물며 맛있으면 그만이라고 호탕하게 웃는다", weights: { opaldo: 3, yuha: 1 } },
+        { id: "q4_d", label: "들어간 식재료와 향신료 배합의 허점이 없는지 날카롭게 살핀 뒤 평가하듯 맛본다", weights: { byeokhwa: 3 } },
+        { id: "q4_e", label: "어떤 생명의 재료로 빚어졌는지 경건히 살피고, 인연에 감사하며 정중히 맛본다", weights: { hyean: 3 } },
+      ]},
+      { id: 5, question: "선호하는 음식의 양과 구성은?", options: [
+        { id: "q5_a", label: "소박하고 낭비 없이, 곡물과 나물·국물이 정갈하게 갖춰진 절제된 한 상", weights: { hyean: 3, seojin: 1 } },
+        { id: "q5_b", label: "상다리가 휘어질 듯 큼지막한 고기와 만두, 국밥이 넉넉히 차려진 푸짐한 한 상", weights: { opaldo: 3 } },
+        { id: "q5_c", label: "여백의 미가 살아 있는 도자기 그릇에 소담하고 아름답게 담아낸 코스 구성", weights: { seojin: 3 } },
+        { id: "q5_d", label: "강렬한 메인 요리를 중심으로 입맛을 돋우는 산미 있는 절임 반찬이 딱 떨어지는 구성", weights: { byeokhwa: 3 } },
+        { id: "q5_e", label: "따뜻한 주식과 국, 달콤한 다과까지 여럿이 나누어 먹기 좋은 다채롭고 풍성한 구성", weights: { yuha: 3, opaldo: 1 } },
+      ]},
+      { id: 6, question: "추운 겨울날 가장 먹고 싶은 음식은?", options: [
+        { id: "q6_a", label: "속까지 후끈하게 달아오르는 화끈하고 얼얼한 마라 향신료 전골", weights: { byeokhwa: 3, opaldo: 1 } },
+        { id: "q6_b", label: "부드럽고 포근하게 속을 감싸주는 따뜻한 죽과 갓 쪄낸 김 나는 만두", weights: { yuha: 3, hyean: 1 } },
+        { id: "q6_c", label: "모닥불 앞에서 뜯는 갓 구운 통구이와 뜨끈하게 말아 먹는 사골 국밥", weights: { opaldo: 3 } },
+        { id: "q6_d", label: "표고버섯과 연근, 죽순을 푹 우려 구수한 김이 피어오르는 사찰 버섯탕과 채소죽", weights: { hyean: 3 } },
+        { id: "q6_e", label: "설경을 바라보며 마시는 향긋한 매화 꽃차와 맑고 정갈한 생선 맑은 탕", weights: { seojin: 3 } },
+      ]},
+      { id: 7, question: "음식과 함께 곁들이고 싶은 음료는?", options: [
+        { id: "q7_a", label: "꽃잎이 은은히 떠 있는 따뜻한 꽃차나 맑고 향긋한 과실주 한 잔", weights: { seojin: 3 } },
+        { id: "q7_b", label: "허리춤 표주박에서 꺼내 벌컥벌컥 마시는 시원하고 걸쭉한 곡주 한 사발", weights: { opaldo: 3 } },
+        { id: "q7_c", label: "얼얼한 매운맛의 여운을 깔끔하게 잡아주는 산뜻한 산매탕이나 새콤한 과실 음료", weights: { byeokhwa: 3, seojin: 1 } },
+        { id: "q7_d", label: "다과와 잘 어울리는 은은하게 달콤한 꿀차나 향기로운 궁중 과실차", weights: { yuha: 3, seojin: 1 } },
+        { id: "q7_e", label: "마음을 가라앉히고 입안을 정갈히 씻어주는 맑은 약수나 담백한 녹차", weights: { hyean: 3, seojin: 1 } },
+      ]},
+      { id: 8, question: "요리를 직접 만든다면 가장 신경 쓸 부분은?", options: [
+        { id: "q8_a", label: "불 세기를 세차게 올려 불향을 입히고, 먹는 사람이 배불리 웃을 수 있게 넉넉히 담기", weights: { opaldo: 3 } },
+        { id: "q8_b", label: "고추·화자오·마늘·생강의 비율을 한 치의 오차도 없이 계량해 완벽한 자극을 설계하기", weights: { byeokhwa: 3 } },
+        { id: "q8_c", label: "그릇에 놓였을 때 한 폭의 그림 같은 색감과 피어오르는 은은한 향의 조화", weights: { seojin: 3 } },
+        { id: "q8_d", label: "버려지는 식재료가 없도록 정성껏 손질해 재료 본연의 맑은 맛을 온전히 끌어내기", weights: { hyean: 3 } },
+        { id: "q8_e", label: "먹는 이가 미소 지으며 뜻밖의 따뜻함을 느낄 수 있도록 익숙한 재료를 새롭게 조합하기", weights: { yuha: 3 } },
+      ]},
+      { id: 9, question: "이 중 가장 기피하는 음식은?", options: [
+        { id: "q9_a", label: "귀한 재료만 잔뜩 넣어 값비싸기만 하고 요리사의 진심과 조화가 느껴지지 않는 음식", weights: { yuha: 3, hyean: 1 } },
+        { id: "q9_b", label: "간이 어중간하거나 향신료 균형 없이 무작정 쓰리고 맵기만 한 완성도 낮은 음식", weights: { byeokhwa: 3 } },
+        { id: "q9_c", label: "지나치게 기름지고 투박하며, 강한 양념이 재료 고유의 향을 모조리 덮어버린 음식", weights: { seojin: 3, hyean: 1 } },
+        { id: "q9_d", label: "육류나 어패류 육수로 지나치게 자극적으로 만들어 재료 본연의 맛과 생명을 해친 음식", weights: { hyean: 3 } },
+        { id: "q9_e", label: "값만 비싸고 겉치레만 화려한 데다 한 입거리밖에 안 돼 먹기만 번거로운 음식", weights: { opaldo: 3, yuha: 1 } },
+      ]},
+      { id: 10, question: "생애 마지막 한 끼를 고른다면?", options: [
+        { id: "q10_a", label: "소중한 사람과 마주 앉아 나누어 먹는, 정성 가득한 따뜻한 가정식과 달콤한 다과", weights: { yuha: 3 } },
+        { id: "q10_b", label: "내 평생의 승부욕과 미각을 끝까지 일깨워줄 완벽한 배합의 최고급 마라 진수성찬", weights: { byeokhwa: 3 } },
+        { id: "q10_c", label: "꽃잎 흩날리는 누각에서 음미하는 정갈한 생선찜, 맑은 탕, 그리고 향긋한 꽃차 한 잔", weights: { seojin: 3 } },
+        { id: "q10_d", label: "세상의 욕심을 내려놓고 고요히 감사하며 비우는 소박한 산나물 밥과 맑은 버섯탕", weights: { hyean: 3 } },
+        { id: "q10_e", label: "마음 맞는 벗들과 화덕 옆에서 웃고 떠들며 배 터지게 즐기는 향토 국밥과 통구이 한 판", weights: { opaldo: 3 } },
+      ]},
+    ];
+
+    const COOKING_METHODS = [
+      { id: "chop", name: "썰기·무침", hanja: "刀法", shortDesc: "정교한 식칼질로 식감과 신선함을 살리는 냉채·회·무침", soundLabel: "경쾌한 식칼질 소리", accent: "#9AD1F5", suffix: "냉채", suffixHanja: "冷菜", steps: ["도마 위에 식재료를 올리고 식칼을 고르는 중…", "타닥타닥! 찰나의 도법으로 재료를 썰고 무치는 중…", "어선방 접시에 정갈히 담아내는 중…"] },
+      { id: "stirfry", name: "볶기", hanja: "强火", shortDesc: "달군 무쇠 웍과 기름에 불향을 입혀 단숨에 볶아내기", soundLabel: "기름 지글거리는 웍질 소리", accent: "#F59E0B", suffix: "화룡볶음", suffixHanja: "火龍炒", steps: ["무쇠 웍을 달구고 기름을 두르는 중…", "치이익! 거센 불길 속에서 재료를 공중으로 튕겨 볶는 중…", "불향 가득한 요리를 황금빛 그릇에 담아내는 중…"] },
+      { id: "boil", name: "끓이기", hanja: "湯煎", shortDesc: "큰 솥에서 깊은 육수와 재료의 진액을 우러내어 끓이기", soundLabel: "보글보글 솥 끓는 소리", accent: "#60A5FA", suffix: "진액탕", suffixHanja: "眞液湯", steps: ["맑은 물을 솥에 채우고 육수의 기운을 깨우는 중…", "보글보글! 재료의 깊은 감칠맛이 탕 속에 녹아드는 중…", "김이 모락모락 피어오르는 국물을 떠 올리는 중…"] },
+      { id: "steam", name: "찌기", hanja: "蒸氣", shortDesc: "대나무 찜통의 은은한 증기로 촉촉함과 향을 가두기", soundLabel: "은은한 대나무 찜통 김 소리", accent: "#A7F3D0", suffix: "옥로찜", suffixHanja: "玉露蒸", steps: ["대나무 찜통에 재료를 가지런히 올리는 중…", "쉬이이익— 하얀 증기 속에서 부드럽게 익어가는 중…", "찜통 뚜껑을 열어 황홀한 향기를 깨우는 중…"] },
+      { id: "grill", name: "굽기", hanja: "直火", shortDesc: "화덕 숯불에 겉은 노릇하고 속은 육즙 가득하게 직화 구이", soundLabel: "화덕 숯불 지글거리는 소리", accent: "#F97316", suffix: "적염구이", suffixHanja: "赤炎炙", steps: ["붉게 달아오른 숯불 화덕의 열기를 가늠하는 중…", "지글지글— 불꽃 사이로 노릇한 훈연 향이 퍼지는 중…", "육즙이 반짝이는 직화 요리를 석판에 옮기는 중…"] },
+      { id: "braise", name: "조리기", hanja: "文火", shortDesc: "은근한 불로 양념이 속까지 배어들도록 윤기 있게 졸이기", soundLabel: "자글자글 양념 졸이는 소리", accent: "#E5B443", suffix: "호박조림", suffixHanja: "琥珀煮", steps: ["비법 장과 육수에 재료를 잠기게 하여 불을 낮추는 중…", "자글자글… 은근한 불빛 아래 양념이 호박빛으로 엉기는 중…", "깊은 풍미가 배어든 요리를 칠기 그릇에 마무리하는 중…"] },
+    ];
+
+    const SUGGESTED_INGREDIENTS = [
+      "돼지고기", "표고버섯", "두부", "화자오", "청양고추", "매화꽃잎",
+      "민물잉어", "죽순", "대파", "마늘", "꿀", "닭다리",
+      "산나물", "만두피", "복숭아", "연근",
+    ];
+
+    /* =====================================================================
+       2. ROUTE-AWARE 3-TRACK BGM MANAGER & WEB AUDIO COOKING SFX ENGINE
+       ===================================================================== */
+    const bgmManager = (() => {
+      let enabled = localStorage.getItem("hwangryong_bgm_enabled_v1") !== "false";
+      let volume = Number(localStorage.getItem("hwangryong_bgm_volume_v1") || 0.36);
+      let ducked = false;
+      let currentTrack = "main";
+      let isPlaying = false;
+      let needsUnlock = false;
+      const audios = {};
+
+      function getEffectiveVol() {
+        return Math.max(0, Math.min(1, volume * (ducked ? 0.28 : 1)));
+      }
+
+      function getAudio(id) {
+        if (!audios[id]) {
+          const a = new Audio(BGM_TRACKS[id].url);
+          a.loop = true;
+          a.preload = "metadata";
+          a.volume = 0;
+          audios[id] = a;
+        }
+        return audios[id];
+      }
+
+      function fade(audio, target, ms, pauseOnZero) {
+        const start = audio.volume;
+        const steps = Math.max(1, Math.round(ms / 40));
+        let i = 0;
+        const timer = setInterval(() => {
+          i++;
+          const t = Math.min(1, i / steps);
+          audio.volume = Math.max(0, Math.min(1, start + (target - start) * t));
+          if (t >= 1) {
+            clearInterval(timer);
+            if (pauseOnZero && target <= 0.001) audio.pause();
+          }
+        }, 40);
+      }
+
+      function syncUI() {
+        const btn = document.getElementById("bgm-toggle-btn");
+        const titleEl = document.getElementById("bgm-track-title");
+        const labelEl = document.getElementById("bgm-vol-label");
+        const sliderEl = document.getElementById("bgm-vol-slider");
+        const info = BGM_TRACKS[currentTrack];
+        if (titleEl) titleEl.textContent = info.title;
+        if (labelEl) labelEl.textContent = Math.round(volume * 100) + "%";
+        if (sliderEl) sliderEl.value = Math.round(volume * 100);
+        if (btn) {
+          btn.classList.toggle("playing", enabled && isPlaying);
+          btn.textContent = enabled && isPlaying
+            ? "♫ " + info.shortLabel
+            : needsUnlock
+              ? "♪ BGM 재생"
+              : "♪ BGM 꺼짐";
+        }
+      }
+
+      async function playTrack(id) {
+        const prev = currentTrack;
+        currentTrack = id;
+        if (prev !== id && audios[prev] && !audios[prev].paused) {
+          fade(audios[prev], 0, 420, true);
+        }
+        if (!enabled) { isPlaying = false; syncUI(); return; }
+        const a = getAudio(id);
+        try {
+          if (a.paused) { a.volume = 0; await a.play(); }
+          isPlaying = true;
+          needsUnlock = false;
+          fade(a, getEffectiveVol(), 600, false);
+        } catch {
+          isPlaying = false;
+          needsUnlock = true;
+        }
+        syncUI();
+      }
+
+      function unlockOnce() {
+        if (enabled && needsUnlock) playTrack(currentTrack);
+      }
+      window.addEventListener("pointerdown", unlockOnce, { passive: true });
+
+      return {
+        switchForPage(page) {
+          const next = page === "taste" ? "taste" : page === "cooking" ? "cooking" : "main";
+          playTrack(next);
+        },
+        toggle() {
+          if (enabled && needsUnlock) { playTrack(currentTrack); return; }
+          enabled = !enabled;
+          localStorage.setItem("hwangryong_bgm_enabled_v1", String(enabled));
+          if (!enabled) {
+            Object.values(audios).forEach(a => { if (!a.paused) fade(a, 0, 300, true); });
+            isPlaying = false;
+            needsUnlock = false;
+            syncUI();
+          } else {
+            playTrack(currentTrack);
+          }
+        },
+        setVolume(v) {
+          volume = Math.max(0, Math.min(1, v));
+          localStorage.setItem("hwangryong_bgm_volume_v1", String(volume));
+          if (enabled && isPlaying && audios[currentTrack]) {
+            audios[currentTrack].volume = getEffectiveVol();
+          }
+          syncUI();
+        },
+        setDucked(d) {
+          ducked = d;
+          if (enabled && isPlaying && audios[currentTrack]) {
+            fade(audios[currentTrack], getEffectiveVol(), 240, false);
+          }
+        },
+        init() { playTrack("main"); },
+      };
+    })();
+
+    const cookingAudio = (() => {
+      let ctx = null;
+      let timer = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === "suspended") ctx.resume();
+        return ctx;
+      }
+
+      function noiseBurst(duration, freq, q, gainAmt) {
+        const c = ensureCtx();
+        const buf = c.createBuffer(1, Math.floor(c.sampleRate * duration), c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const filter = c.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = freq;
+        filter.Q.value = q;
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, c.currentTime);
+        g.gain.linearRampToValueAtTime(gainAmt, c.currentTime + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + duration);
+        src.connect(filter); filter.connect(g); g.connect(c.destination);
+        src.start(); src.stop(c.currentTime + duration + 0.02);
+      }
+
+      function bubblePop() {
+        const c = ensureCtx();
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        const f = 220 + Math.random() * 220;
+        osc.frequency.setValueAtTime(f, c.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(f * 2.1, c.currentTime + 0.09);
+        g.gain.setValueAtTime(0.001, c.currentTime);
+        g.gain.linearRampToValueAtTime(0.11, c.currentTime + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.11);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(); osc.stop(c.currentTime + 0.12);
+      }
+
+      return {
+        setMuted(m) { muted = m; if (m) this.stop(); },
+        isMuted() { return muted; },
+        start(methodId) {
+          this.stop();
+          if (muted) return;
+          const tick = () => {
+            if (muted) return;
+            if (methodId === "chop") noiseBurst(0.055, 1450, 3.2, 0.24);
+            else if (methodId === "stirfry") noiseBurst(0.28, 3200, 0.9, 0.15);
+            else if (methodId === "boil") { bubblePop(); if (Math.random() > 0.4) setTimeout(bubblePop, 120); }
+            else if (methodId === "steam") noiseBurst(0.55, 2400, 0.7, 0.09);
+            else if (methodId === "grill") noiseBurst(0.22, 1800, 1.4, 0.14);
+            else { bubblePop(); noiseBurst(0.18, 1200, 1.6, 0.07); }
+          };
+          tick();
+          const interval = methodId === "chop" ? 210 : methodId === "steam" ? 480 : 310;
+          timer = setInterval(tick, interval);
+        },
+        stop() { if (timer) { clearInterval(timer); timer = null; } },
+        chime() {
+          if (muted) return;
+          const c = ensureCtx();
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = freq;
+            const t = c.currentTime + idx * 0.08;
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.1, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(t); osc.stop(t + 0.6);
+          });
+        },
+      };
+    })();
+
+    /* =====================================================================
+       3. LOCAL STORAGE STATE & UTILITIES
+       ===================================================================== */
+    const CODEX_KEY = "hwangryong_codex_standalone_v1";
+    const TASTE_KEY = "hwangryong_last_taste_standalone_v1";
+
+    let activePage = "home";
+    let selectedShowcaseChar = "yuha";
+    let tasteState = { stage: "intro", idx: 0, answers: {}, result: null };
+    let cookingState = {
+      stage: "prep",
+      ingredients: ["돼지고기", "표고버섯", "대파"],
+      method: "stirfry",
+      result: null,
+      saved: false,
+    };
+
+    function getCodex() {
+      try { return JSON.parse(localStorage.getItem(CODEX_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function setCodex(items) {
+      localStorage.setItem(CODEX_KEY, JSON.stringify(items));
+      updateCounters();
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+    function toggleBgmPopover() {
+      document.getElementById("bgm-popover").classList.toggle("open");
+    }
+    function toggleSfxMute() {
+      const next = !cookingAudio.isMuted();
+      cookingAudio.setMuted(next);
+      const btn = document.getElementById("sfx-toggle-btn");
+      btn.textContent = next ? "효과음 음소거" : "조리 효과음 켜짐";
+      if (!next && cookingState.stage === "cooking") cookingAudio.start(cookingState.method);
+    }
+
+    function updateCounters() {
+      const count = getCodex().length;
+      const navBadge = document.getElementById("nav-codex-count");
+      const homeCount = document.getElementById("home-codex-count");
+      navBadge.style.display = count > 0 ? "inline-block" : "none";
+      navBadge.textContent = String(count);
+      homeCount.textContent = `${count}품 등재`;
+
+      const lastTaste = localStorage.getItem(TASTE_KEY);
+      const tasteBtn = document.getElementById("home-last-taste");
+      if (lastTaste && CHARACTERS[lastTaste]) {
+        const ch = CHARACTERS[lastTaste];
+        tasteBtn.style.display = "inline-flex";
+        tasteBtn.innerHTML = `최근 입맛 궁합 <strong style="color:${ch.theme.primary};margin-left:4px;">${ch.name}</strong>`;
+      }
+    }
+
+    function navigate(page) {
+      activePage = page;
+      cookingAudio.stop();
+      bgmManager.setDucked(false);
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + page).classList.add("active");
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-nav") === page);
+      });
+      bgmManager.switchForPage(page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (page === "taste") renderTaste();
+      if (page === "cooking") renderCooking();
+      if (page === "codex") renderCodex();
+    }
+
+    /* =====================================================================
+       4. HOME: 5-CHARACTER SHOWCASE
+       ===================================================================== */
+    function renderShowcase() {
+      const tabsEl = document.getElementById("char-tabs");
+      tabsEl.innerHTML = CHARACTER_ORDER.map(id => {
+        const c = CHARACTERS[id];
+        const active = id === selectedShowcaseChar;
+        return `<button class="char-tab" onclick="selectShowcaseChar('${id}')" style="${
+          active ? `border-color:${c.theme.primary};background:${c.theme.primary}22;color:${c.theme.primary};` : ""
+        }">${c.name} <span style="font-size:12px;opacity:0.75;font-weight:400;">${c.affiliation}</span></button>`;
+      }).join("");
+
+      const c = CHARACTERS[selectedShowcaseChar];
+      const box = document.getElementById("char-showcase");
+      box.style.background = `linear-gradient(135deg, ${c.theme.surfaceFrom}, ${c.theme.surfaceTo})`;
+      box.style.borderColor = c.theme.primary + "99";
+      box.innerHTML = `
+        <div class="two-col">
+          <div class="portrait-box" style="max-width:270px;margin:0 auto;border-color:${c.theme.primary};">
+            <img src="${c.imageUrl}" alt="${c.name} 일러스트" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <span class="tag" style="color:${c.theme.primary};border-color:${c.theme.primary}88;background:${c.theme.primary}18;">${c.affiliation} · ${c.role}</span>
+              <span class="serif" style="font-size:12px;color:#b9a788;">${c.theme.motifLabel}</span>
+            </div>
+            <div>
+              <div style="display:flex;align-items:baseline;gap:10px;">
+                <h3 class="serif" style="font-size:34px;font-weight:900;color:#fff8e8;">${c.name}</h3>
+                <span class="serif" style="font-size:18px;color:${c.theme.primary};letter-spacing:0.2em;">${c.hanja}</span>
+              </div>
+              <p class="serif" style="font-size:18px;font-weight:700;color:${c.theme.primary};margin-top:4px;">${c.gourmetTitle}</p>
+            </div>
+            <p style="font-size:15px;color:#e2d4b7;">${c.philosophy}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${c.preferredTastes.map(t => `<span class="tag">#${t}</span>`).join("")}
+            </div>
+            ${c.taboo ? `<p style="font-size:12px;color:#e8b78e;background:rgba(140,29,24,0.28);border:1px solid rgba(140,29,24,0.6);padding:8px 12px;border-radius:6px;">※ 금기 식재료: ${c.taboo}</p>` : ""}
+          </div>
+        </div>`;
+    }
+    function selectShowcaseChar(id) { selectedShowcaseChar = id; renderShowcase(); }
+
+    /* =====================================================================
+       5. MINI-GAME 1: 오미감정(五味鑑定)
+       ===================================================================== */
+    function calculateTasteMatch(answers) {
+      const scores = { yuha: 0, byeokhwa: 0, seojin: 0, hyean: 0, opaldo: 0 };
+      for (const q of TASTE_QUESTIONS) {
+        const picked = q.options.find(o => o.id === answers[q.id]);
+        if (!picked) continue;
+        for (const [k, v] of Object.entries(picked.weights)) scores[k] += v;
+      }
+      let winner = "yuha", best = -1;
+      for (const id of CHARACTER_ORDER) {
+        if (scores[id] > best) { best = scores[id]; winner = id; }
+      }
+      const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+      const percentages = {};
+      for (const id of CHARACTER_ORDER) percentages[id] = Math.round((scores[id] / total) * 100);
+      return { winner, scores, percentages };
+    }
+
+    function startTasteTest() {
+      tasteState = { stage: "quiz", idx: 0, answers: {}, result: null };
+      renderTaste();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function pickTasteOption(qid, oid) {
+      tasteState.answers[qid] = oid;
+      if (tasteState.idx < TASTE_QUESTIONS.length - 1) {
+        tasteState.idx++;
+      } else {
+        tasteState.result = calculateTasteMatch(tasteState.answers);
+        tasteState.stage = "result";
+        localStorage.setItem(TASTE_KEY, tasteState.result.winner);
+        updateCounters();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      renderTaste();
+    }
+
+    function copyTasteResult() {
+      if (!tasteState.result) return;
+      const ch = CHARACTERS[tasteState.result.winner];
+      const text = `[황룡미신전 — 오미감정(五味鑑定) 결과]\n나와 가장 입맛이 닮은 인물은 '${ch.name}(${ch.affiliation})'!\n칭호: ${ch.gourmetTitle}\n"${ch.resultQuote}"`;
+      navigator.clipboard?.writeText(text).then(() => showToast("오미감정 결과가 복사되었습니다."));
+    }
+
+    function renderTaste() {
+      const root = document.getElementById("taste-container");
+      if (tasteState.stage === "intro") {
+        root.innerHTML = `
+          <div class="panel-gold" style="padding:32px;">
+            <div class="two-col">
+              <div class="portrait-box" style="max-width:300px;margin:0 auto;">
+                <img src="${ASSETS.yuhaGuide}" alt="오미감정을 안내하는 황녀 주유하" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div><span class="seal">황녀 주유하</span> <span class="serif" style="font-size:12px;color:#cbb58b;margin-left:8px;">황룡미신전 개최자 · 심사위원</span></div>
+                <blockquote style="background:rgba(13,9,6,0.85);border:1px solid rgba(212,160,55,0.45);border-radius:10px;padding:20px;">
+                  <p class="serif" style="font-size:19px;color:#fff7e2;">“${YUHA_GUIDE_DIALOGUE}”</p>
+                </blockquote>
+                <p style="font-size:14px;color:#cbb896;">총 <strong style="color:#f4cf6a;">10개의 미식 문항</strong>에 답하면 다섯 인물 중 그대와 가장 입맛이 닮은 인물을 감정해드립니다.</p>
+                <div><button class="btn btn-gold" onclick="startTasteTest()">오미감정 시작하기 →</button></div>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (tasteState.stage === "quiz") {
+        const q = TASTE_QUESTIONS[tasteState.idx];
+        const pct = Math.round(((tasteState.idx + 1) / TASTE_QUESTIONS.length) * 100);
+        const nums = ["一", "二", "三", "四", "五"];
+        root.innerHTML = `
+          <div class="panel-gold quiz-box">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;" class="serif">
+              <span style="color:#e5b443;font-weight:700;">제 ${tasteState.idx + 1} 문 / 총 ${TASTE_QUESTIONS.length} 문</span>
+              <span style="color:#b9a788;">${pct}% 진행</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:26px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <h2 class="serif" style="font-size:22px;color:#fff8e6;margin-bottom:20px;"><span style="color:#e5b443;margin-right:8px;">Q${q.id}.</span>${q.question}</h2>
+            <div>
+              ${q.options.map((o, i) => `
+                <button class="option-btn" onclick="pickTasteOption(${q.id}, '${o.id}')">
+                  <span class="option-num">${nums[i]}</span>
+                  <span>${o.label}</span>
+                </button>`).join("")}
+            </div>
+            <div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(212,160,55,0.2);display:flex;justify-content:space-between;align-items:center;">
+              <button class="btn btn-ghost" style="padding:7px 14px;font-size:13px;" onclick="tasteState.idx > 0 ? (tasteState.idx--, renderTaste()) : (tasteState.stage='intro', renderTaste())">← 이전</button>
+              <span class="serif" style="font-size:12px;color:#9c8a6d;">선택 시 다음 문항으로 이동합니다</span>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const ch = CHARACTERS[tasteState.result.winner];
+      const sorted = [...CHARACTER_ORDER].sort((a, b) => tasteState.result.scores[b] - tasteState.result.scores[a]);
+      root.innerHTML = `
+        <div class="panel" style="padding:32px;background:linear-gradient(155deg,${ch.theme.surfaceFrom},${ch.theme.surfaceTo});border-color:${ch.theme.primary};">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,0.12);">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="seal" style="background:${ch.theme.secondary};border-color:${ch.theme.primary};">${ch.theme.sealText}</span>
+              <span class="serif" style="font-size:13px;color:#dfcfaf;">오미감정서(五味鑑定書) · ${ch.theme.motifLabel}</span>
+            </div>
+            <span class="tag" style="color:${ch.theme.primary};border-color:${ch.theme.primary}88;">${ch.affiliation} · ${ch.role}</span>
+          </div>
+          <div class="two-col">
+            <div class="portrait-box" style="max-width:320px;margin:0 auto;border-color:${ch.theme.primary};">
+              <img src="${ch.imageUrl}" alt="${ch.name} 결과 일러스트" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div>
+                <p class="serif" style="font-size:13px;color:#cbb896;">그대와 가장 입맛이 닮은 인물은…</p>
+                <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;">
+                  <h2 class="serif" style="font-size:44px;font-weight:900;color:#fff9ec;">${ch.name}</h2>
+                  <span class="serif" style="font-size:20px;color:${ch.theme.primary};">(${ch.hanja})</span>
+                </div>
+                <p class="serif" style="font-size:21px;font-weight:700;color:${ch.theme.primary};margin-top:4px;">${ch.gourmetTitle}</p>
+                <p style="font-size:15px;color:#efe2c6;margin-top:6px;">${ch.gourmetSummary}</p>
+              </div>
+              <blockquote style="padding:18px;border-radius:8px;border-left:4px solid ${ch.theme.primary};background:rgba(0,0,0,0.4);">
+                <p class="serif" style="font-size:18px;color:#fff9eb;">“${ch.resultQuote}”</p>
+              </blockquote>
+              <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:14px;">
+                <p style="font-size:13px;color:#d8c9aa;"><strong class="serif" style="color:${ch.theme.primary};margin-right:6px;">미식 철학</strong>${ch.philosophy}</p>
+              </div>
+              <div>
+                <p class="serif" style="font-size:12px;color:#cbb896;font-weight:700;margin-bottom:8px;">오미(五味) 인물별 입맛 궁합도</p>
+                ${sorted.map(id => {
+                  const t = CHARACTERS[id];
+                  const p = tasteState.result.percentages[id];
+                  return `<div class="affinity-row">
+                    <span class="serif" style="font-weight:600;">${t.name}</span>
+                    <div class="affinity-bar"><div style="height:100%;width:${Math.max(4, p)}%;background:${t.theme.primary};"></div></div>
+                    <span class="serif" style="text-align:right;font-weight:700;color:${t.theme.primary};">${p}%</span>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="divider" style="max-width:100%;margin:26px 0;"></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <button class="btn btn-ghost" onclick="copyTasteResult()">결과 문구 복사</button>
+            <button class="btn btn-ghost" onclick="startTasteTest()">다시 감정받기</button>
+            <button class="btn btn-gold" onclick="navigate('cooking')">천미수련 요리 도전하기 →</button>
+          </div>
+        </div>`;
+    }
+
+    /* =====================================================================
+       6. MINI-GAME 2: 천미수련(千味修鍊) — STANDALONE WUXIA RECIPE ENGINE
+       ===================================================================== */
+    function synthesizeLocalDish(ingredients, methodId) {
+      const m = COOKING_METHODS.find(x => x.id === methodId) || COOKING_METHODS[1];
+      const joined = ingredients.join(" ");
+      const hasSpicy = /고추|화자오|마라|마늘|생강/.test(joined);
+      const hasFloral = /매화|꽃|복숭아|꿀|차|과일/.test(joined);
+      const hasMeat = /돼지|소고기|닭|고기|삼겹|오리|양고기/.test(joined);
+      const hasVeg = /버섯|두부|나물|죽순|연근|채소|배추|파/.test(joined);
+
+      const prefix = hasSpicy ? "적룡(赤龍) 사천" : hasFloral ? "선향(仙香) 매화" : hasMeat && hasVeg ? "황룡(黃龍) 어선" : "백옥(白玉) 청풍";
+      const mainIng = ingredients[0] || "비법";
+      const subIng = ingredients[1] ? ` ${ingredients[1]}` : "";
+      const dishName = `${prefix.split(" ")[1]} ${mainIng}${subIng} ${m.suffix}`;
+      const dishHanja = `${prefix.match(/\((.+?)\)/)[1]}${m.suffixHanja}`;
+
+      const score = Math.min(98, 72 + Math.min(ingredients.length, 4) * 5 + (hasMeat && hasVeg ? 6 : 2) + Math.floor(Math.random() * 5));
+      const grade = score >= 93 ? "천하제일미" : score >= 86 ? "어선방 특품" : score >= 78 ? "중원 진미" : "객잔 별미";
+
+      const flavorTags = [
+        hasSpicy ? "얼얼한 풍미" : "은은한 감칠맛",
+        hasFloral ? "향긋한 여운" : "깊은 조화",
+        m.name + " 비법",
+      ];
+
+      const dishDescription = `${ingredients.join(", ")}을(를) ${m.name}(${m.hanja}) 비법으로 정성스레 빚어낸 황룡미신전 수련 요리입니다. 첫 숟가락에서 재료 고유의 향이 피어오르며, ${hasSpicy ? "화끈한 열기 뒤에 깊은 여운이" : "포근하고 조화로운 감칠맛이"} 입안 가득 퍼집니다.`;
+
+      const tastingReview = score >= 88
+        ? `크앙! 본룡이 첫 입을 뜨자마자 눈이 번쩍 뜨였느니라! ${ingredients.slice(0, 2).join("과 ")}을(를) ${m.name}으로 이렇게 어우러지게 하다니, 그대의 정성과 재치가 참으로 가상하구나!`
+        : `음, ${ingredients[0]}의 본연의 맛을 살리려는 그대의 의도가 잘 전해지는구나! ${m.name}의 기운이 제법 포근하니, 본룡도 즐겁게 한 그릇 비웠노라.`;
+
+      const yuhaAdvice = hasSpicy
+        ? `그대, 강한 향신료의 기세를 조금만 부드럽게 다스려 마지막에 은은한 단맛이나 맑은 육수를 한 방울 더해보거라. 그리하면 자극과 조화가 완벽히 맞물릴 것이니라.`
+        : `다음 수련에서는 불 세기를 한 박자만 더 섬세히 조절해 ${ingredients[0]}의 향을 끝까지 가두어 보거라. 그리하면 천하제일미의 경지에 한 걸음 더 가까워지리라!`;
+
+      return {
+        id: Date.now(),
+        dishName, dishHanja, ingredients: [...ingredients],
+        cookingMethod: m.id, cookingMethodLabel: `${m.name}(${m.hanja})`,
+        grade, score, flavorTags, dishDescription, tastingReview, yuhaAdvice,
+        createdAt: new Date().toLocaleDateString("ko-KR"),
+      };
+    }
+
+    function addIngredient(val) {
+      const cleaned = val.trim();
+      if (!cleaned) return;
+      if (cookingState.ingredients.includes(cleaned)) return showToast(`'${cleaned}'은(는) 이미 담겨 있습니다.`);
+      if (cookingState.ingredients.length >= 6) return showToast("식재료는 최대 6개까지 담을 수 있습니다.");
+      cookingState.ingredients.push(cleaned);
+      renderCooking();
+    }
+    function removeIngredient(item) {
+      cookingState.ingredients = cookingState.ingredients.filter(x => x !== item);
+      renderCooking();
+    }
+    function selectMethod(id) { cookingState.method = id; renderCooking(); }
+
+    function startCooking() {
+      if (cookingState.ingredients.length === 0) return showToast("식재료를 1개 이상 담아주세요.");
+      cookingState.stage = "cooking";
+      cookingState.saved = false;
+      renderCooking();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      bgmManager.setDucked(!cookingAudio.isMuted());
+      cookingAudio.start(cookingState.method);
+
+      const m = COOKING_METHODS.find(x => x.id === cookingState.method);
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        const el = document.getElementById("cooking-step-text");
+        if (el && m.steps[step]) el.textContent = m.steps[step];
+      }, 900);
+
+      setTimeout(() => {
+        clearInterval(timer);
+        cookingAudio.stop();
+        bgmManager.setDucked(false);
+        cookingAudio.chime();
+        cookingState.result = synthesizeLocalDish(cookingState.ingredients, cookingState.method);
+        cookingState.stage = "result";
+        renderCooking();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 2800);
+    }
+
+    function saveCurrentDishToCodex() {
+      if (!cookingState.result || cookingState.saved) return;
+      const list = getCodex();
+      list.unshift(cookingState.result);
+      setCodex(list);
+      cookingState.saved = true;
+      showToast(`「${cookingState.result.dishName}」이(가) 천미도감에 등재되었습니다!`);
+      renderCooking();
+    }
+
+    function renderCooking() {
+      const root = document.getElementById("cooking-container");
+      const m = COOKING_METHODS.find(x => x.id === cookingState.method);
+
+      if (cookingState.stage === "prep") {
+        root.innerHTML = `
+          <div class="panel-gold" style="padding:28px;margin-bottom:20px;">
+            <p class="serif" style="font-size:12px;color:#e5b443;letter-spacing:0.18em;">STEP 01 · 식재료 준비 (${cookingState.ingredients.length}/6)</p>
+            <h2 class="serif" style="font-size:22px;color:#fff7e2;margin-top:4px;">솥에 넣을 식재료를 자유롭게 고르시오</h2>
+            <form class="input-row" onsubmit="event.preventDefault(); addIngredient(this.ing.value); this.ing.value='';">
+              <input name="ing" class="text-input" maxlength="30" placeholder="원하는 식재료를 입력하세요 (예: 삼겹살, 흑마늘, 벚꽃꿀…)" />
+              <button class="btn btn-ghost" type="submit">+ 재료 추가</button>
+            </form>
+            <div class="chip-tray">
+              ${cookingState.ingredients.length === 0
+                ? `<span style="font-size:13px;color:#857359;">아직 도마가 비어 있습니다. 아래 추천 식재료를 눌러 담아보세요.</span>`
+                : cookingState.ingredients.map(i => `<span class="chip">${i}<button onclick="removeIngredient('${i}')">×</button></span>`).join("")}
+            </div>
+            <p class="serif" style="font-size:12px;color:#b9a788;margin-bottom:8px;">어선방 식재료 창고</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${SUGGESTED_INGREDIENTS.map(item => `
+                <button class="pantry-btn" ${cookingState.ingredients.includes(item) ? "disabled" : ""} onclick="addIngredient('${item}')">+ ${item}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="panel" style="padding:28px;">
+            <p class="serif" style="font-size:12px;color:#e5b443;letter-spacing:0.18em;">STEP 02 · 조리 비법 선택</p>
+            <h2 class="serif" style="font-size:22px;color:#fff7e2;margin-top:4px;">어떠한 조리 방식으로 맛을 빚어낼 것인가?</h2>
+            <div class="methods-grid">
+              ${COOKING_METHODS.map(item => `
+                <button class="method-card ${item.id === cookingState.method ? "selected" : ""}" onclick="selectMethod('${item.id}')">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong class="serif" style="font-size:17px;color:#fff6df;">${item.name}</strong>
+                    <span class="serif" style="font-size:11px;padding:2px 7px;border-radius:4px;color:${item.accent};border:1px solid ${item.accent}66;">${item.hanja}</span>
+                  </div>
+                  <p style="font-size:12px;color:#c7b391;">${item.shortDesc}</p>
+                  <p class="serif" style="font-size:11px;color:#a38f6e;">♪ ${item.soundLabel}</p>
+                </button>`).join("")}
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="btn btn-gold" onclick="startCooking()">조리 시작!</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (cookingState.stage === "cooking") {
+        root.innerHTML = `
+          <div class="panel-gold" style="padding:48px 24px;text-align:center;max-width:720px;margin:0 auto;">
+            <div class="cooking-emblem">
+              <span class="serif text-gold-foil" style="font-size:28px;font-weight:900;">${m.hanja}</span>
+              <span class="serif" style="font-size:12px;color:#dfc896;margin-top:4px;">${m.name}</span>
+            </div>
+            <p class="serif" style="font-size:12px;color:#e5b443;letter-spacing:0.2em;margin-bottom:10px;">${m.soundLabel}</p>
+            <h2 id="cooking-step-text" class="serif" style="font-size:22px;color:#fff7e2;margin-bottom:18px;">${m.steps[0]}</h2>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+              ${cookingState.ingredients.map(i => `<span class="tag">${i}</span>`).join("")}
+            </div>
+          </div>`;
+        return;
+      }
+
+      const d = cookingState.result;
+      root.innerHTML = `
+        <div class="panel-gold" style="padding:28px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;">
+            <span class="seal">${d.grade}</span>
+            <span class="tag">${d.cookingMethodLabel}</span>
+            <span class="tag">심사 점수 ${d.score} / 100</span>
+            ${cookingState.saved ? `<span class="seal">도감 등재 완료</span>` : ""}
+          </div>
+          <h2 class="serif text-gold-foil" style="font-size:34px;font-weight:900;">${d.dishName}</h2>
+          <p class="serif" style="color:#d8bc7a;letter-spacing:0.2em;margin-bottom:14px;">(${d.dishHanja})</p>
+          <p style="font-size:15px;color:#efe2c6;margin-bottom:14px;">${d.dishDescription}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+            ${d.flavorTags.map(t => `<span class="tag">#${t}</span>`).join("")}
+          </div>
+          <p style="font-size:12px;color:#b9a788;">사용 식재료: ${d.ingredients.join(", ")}</p>
+        </div>
+
+        <div class="eval-grid">
+          <article class="panel eval-card">
+            <div class="eval-img">
+              <img src="${ASSETS.yuhaTasting}" alt="요리를 시식하는 황녀 주유하" />
+              <span class="seal" style="position:absolute;top:14px;left:14px;">주유하의 시식평</span>
+            </div>
+            <div class="eval-body">
+              <blockquote class="serif" style="font-size:17px;color:#fff7e2;">“${d.tastingReview}”</blockquote>
+              <p class="serif" style="font-size:12px;color:#c8b287;text-align:right;">— 황궁 심사위원 주유하(朱琉夏)</p>
+            </div>
+          </article>
+
+          <article class="panel eval-card">
+            <div class="eval-img">
+              <img src="${ASSETS.yuhaAdvice}" alt="요리 조언을 건네는 황녀 주유하" />
+              <span class="seal" style="position:absolute;top:14px;left:14px;background:#24180c;color:#f7d774;">황녀의 수련 조언</span>
+            </div>
+            <div class="eval-body">
+              <blockquote class="serif" style="font-size:17px;color:#f5e8ca;">“${d.yuhaAdvice}”</blockquote>
+              <p class="serif" style="font-size:12px;color:#c8b287;text-align:right;">— 다음 경연을 향한 어선방 비결</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel" style="padding:22px;margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div>
+            <p class="serif" style="font-weight:700;color:#fff7e2;">${cookingState.saved ? "천미도감에 기록되었습니다!" : "이 요리를 나만의 천미도감에 기록해두시겠소?"}</p>
+            <p style="font-size:13px;color:#bfa984;">브라우저 저장소에 보관되어 언제든 다시 펼쳐볼 수 있습니다.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            ${cookingState.saved
+              ? `<button class="btn btn-crimson" onclick="navigate('codex')">천미도감 펼쳐보기</button>`
+              : `<button class="btn btn-crimson" onclick="saveCurrentDishToCodex()">천미도감에 등록하기</button>`}
+            <button class="btn btn-gold" onclick="cookingState.stage='prep'; renderCooking();">새 요리 수련하기</button>
+          </div>
+        </div>`;
+    }
+
+    /* =====================================================================
+       7. CODEX: 천미도감(千味圖鑑)
+       ===================================================================== */
+    function deleteCodexItem(id) {
+      setCodex(getCodex().filter(item => item.id !== id));
+      showToast("도감에서 요리를 삭제했습니다.");
+      renderCodex();
+    }
+
+    function renderCodex() {
+      const root = document.getElementById("codex-container");
+      const items = getCodex();
+      if (items.length === 0) {
+        root.innerHTML = `
+          <div class="panel-gold" style="padding:48px 24px;text-align:center;">
+            <p class="serif" style="font-size:20px;color:#fff7e2;margin-bottom:10px;">아직 도감에 기록된 요리가 없습니다.</p>
+            <p style="font-size:14px;color:#cbb896;margin-bottom:22px;">천미수련에서 첫 요리를 완성하고 황녀 주유하의 시식평을 받아보세요.</p>
+            <button class="btn btn-gold" onclick="navigate('cooking')">천미수련 시작하기 →</button>
+          </div>`;
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="codex-grid">
+          ${items.map(d => `
+            <article class="panel codex-card" style="padding:20px;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="seal">${d.grade}</span>
+                <span class="serif" style="font-size:12px;color:#e5b443;font-weight:700;">${d.score}점</span>
+              </div>
+              <div>
+                <h3 class="serif" style="font-size:20px;color:#f7d774;">${d.dishName}</h3>
+                <p class="serif" style="font-size:12px;color:#b9a788;">${d.dishHanja} · ${d.cookingMethodLabel}</p>
+              </div>
+              <p style="font-size:13px;color:#e2d4b7;">${d.dishDescription}</p>
+              <blockquote style="font-size:13px;color:#fff5dc;border-left:2px solid #e5b443;padding-left:10px;" class="serif">“${d.tastingReview}”</blockquote>
+              <div style="margin-top:auto;padding-top:10px;border-top:1px solid rgba(212,160,55,0.2);display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;color:#9c8b6e;">${d.createdAt || ""}</span>
+                <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px;" onclick="deleteCodexItem(${d.id})">삭제</button>
+              </div>
+            </article>`).join("")}
+        </div>`;
+    }
+
+    /* =====================================================================
+       8. BOOTSTRAP
+       ===================================================================== */
+    renderShowcase();
+    updateCounters();
+    bgmManager.init();
+  </script>
+</body>
+</html>
